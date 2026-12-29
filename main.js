@@ -2,7 +2,8 @@ const root = document.documentElement;
 const languages = document.querySelector('.languages');
 const theme = document.getElementById('theme');
 const nav = document.querySelector('nav');
-const photo = document.getElementById('coast');
+const bench = document.getElementById('bench');
+const dusk = document.getElementById('dusk');
 const color = document.querySelector('meta[name="theme-color"]');
 
 // Keep a conservative title size on narrow screens if the web font fails.
@@ -40,8 +41,10 @@ function render() {
   theme.title = dark ? label('切换到浅色模式', 'Switch to light mode')
                      : label('切换到深色模式', 'Switch to dark mode');
   theme.setAttribute('aria-label', theme.title);
-  photo.alt = label('一列绿白相间的江之电列车经过七里滨的道口，远处是海。',
-                    'A green and cream Enoden train passes the crossing at Shichirigahama, with the sea behind it.');
+  bench.alt = label('傍晚的球场边，两个人并肩坐在蓝绿色的长椅上。',
+                    'Two people sit side by side on a turquoise bench by the sports field at dusk.');
+  dusk.alt = label('两个人的剪影相对而立，远处的天空还剩下一线晚霞。',
+                   'Two silhouettes face each other against the last streak of sunset.');
 }
 
 languages.addEventListener('click', event => {

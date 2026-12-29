@@ -44,7 +44,7 @@ section:focus { outline: none }
   min-height: 100svh;
   margin-inline: auto;
 }
-header, nav, nav a, .settings, #theme, figcaption, .place, .credit {
+header, nav, nav a, .settings, #theme, figcaption {
   display: flex;
   align-items: center;
 }
@@ -82,7 +82,7 @@ h1 {
   font: italic 400 min(16.4vw, 23.2vh, 22rem)/.97 Instrument, Georgia, 'Times New Roman', serif;
   letter-spacing: -.023em;
   margin-left: .044em;
-  min-width: 0;
+  flex: none;
   white-space: nowrap;
 }
 .stop { color: var(--accent) }
@@ -91,15 +91,20 @@ h1 {
 #about h1 { font-size: min(14vw, 19vh, 19rem) }
 .bio { font-size: clamp(1.0625rem, 1.23vw, 1.37rem); line-height: 1.95; width: min(42vw, 27em); letter-spacing: .035em; text-wrap: pretty }
 .bio.en { letter-spacing: .01em; line-height: 1.65 }
+.bio p { text-wrap: balance }
 .bio p + p { margin-top: .85em }
 figure { display: flex; flex-direction: column; flex: 1 }
+.about-still, #about:target ~ .home-still { display: none }
+#about:target ~ .about-still { display: flex }
+#about:target ~ .about-still .frame { background: #302135 }
+#about:target ~ .about-still img { object-position: 50% 49% }
 .frame {
   flex: 1;
   position: relative;
-  background: #a6c5d0;
+  background: #56887e;
   min-height: clamp(17rem, 27.5vw, 37.5rem);
 }
-.frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 36% 48% }
+.frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 86% }
 figcaption {
   justify-content: space-between;
   padding-block: clamp(1rem, 2.3vh, 1.8rem) max(1.65rem, 3.6vh, env(safe-area-inset-bottom));
@@ -107,15 +112,20 @@ figcaption {
   line-height: 1.6;
   color: var(--muted);
 }
-.place { gap: 1.05rem; letter-spacing: .07em }
-.place time { font-variant-numeric: tabular-nums; font-size: .825rem; letter-spacing: .08em }
-.credit { gap: .6rem; letter-spacing: .018em }
-.credit a { display: inline-flex; align-items: center; min-height: 1.6rem; text-underline-offset: .24em }
+figcaption a { display: inline-flex; align-items: center; min-height: 2rem; letter-spacing: .04em; text-underline-offset: .28em }
+:root:lang(zh) figcaption a { margin-left: -.46em }
+figcaption time { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .875rem; letter-spacing: .055em }
+figcaption cite { font-style: normal }
 @media (hover: hover) {
   nav a:hover, .settings button:hover { color: var(--accent) }
-  .credit a:hover { text-decoration: underline }
+  figcaption a:hover { text-decoration: underline }
 }
 
+/* The system serif is wider than Instrument Serif. */
+@media (min-width: 47rem) and (min-aspect-ratio: 5/6) {
+  :root:not(.type-ready) h1 { font-size: min(12.5vw, 18vh, 17rem) }
+  :root:not(.type-ready) #about h1 { font-size: min(10.5vw, 16vh, 14rem) }
+}
 @media (max-width: 47rem), (max-aspect-ratio: 5/6) {
   :root { --gutter: clamp(1.25rem, 6.1vw, 3.25rem) }
   header { padding-block: max(1.1rem, env(safe-area-inset-top)) 1rem }
@@ -131,15 +141,12 @@ figcaption {
   .bio p + p { margin-top: .6em }
   .hello { font-size: clamp(1rem, 3vw, 1.4rem) }
   .frame { min-height: min(15rem, 34svh) }
-  .frame img { object-position: 29% 47% }
+  .frame img { object-position: 50% 83% }
   figcaption { font-size: .8rem; flex-wrap: wrap; gap: .55rem 1.3rem; padding-block: 1rem max(1.4rem, env(safe-area-inset-bottom)) }
-  .place { gap: .75rem }
-  .place time { font-size: .8rem }
+  figcaption time { font-size: .8125rem }
 }
 @media (max-width: 34rem) {
-  .place { justify-content: space-between; width: 100% }
-  figcaption { flex-direction: column; align-items: flex-start }
-  .credit { font-size: .8rem }
+  figcaption { padding-block: .8rem max(1.1rem, env(safe-area-inset-bottom)) }
   section { gap: 1.25rem; padding-block: 2.25rem 1.9rem }
 }
 @media (max-width: 22rem) {
@@ -147,16 +154,7 @@ figcaption {
   .settings { gap: .33rem }
   nav { gap: .9rem }
   nav a { padding-left: .85rem }
-  .place { font-size: .77rem; letter-spacing: .02em }
-}
-@media (max-height: 35rem) and (min-aspect-ratio: 3/2) {
-  header { padding-block: .45rem }
-  section, #about:target { flex-direction: row; align-items: baseline; padding-block: 1rem 1.35rem }
-  h1, #about h1 { font-size: min(14vw, 24vh) }
-  #about:target { align-items: center }
-  .bio { font-size: 1rem; line-height: 1.65; width: 50% }
-  .frame { min-height: max(10.5rem, 24vw) }
-  figcaption { padding-block: .75rem 1rem }
+  figcaption { letter-spacing: .01em; column-gap: .5rem }
 }
 @media (max-width: 31rem) and (max-height: 41rem) {
   header { padding-block: .7rem }
@@ -165,6 +163,18 @@ figcaption {
   #about:target ~ figure .frame { min-height: 24svh }
   .bio { line-height: 1.74 }
   figcaption { padding-block: .8rem; gap: .1rem }
+}
+@media (max-height: 35rem) and (min-aspect-ratio: 3/2) {
+  header { padding-block: .45rem }
+  section, #about:target { flex-direction: row; align-items: baseline; padding-block: 1rem 1.35rem }
+  h1, .type-ready h1 { font-size: min(14vw, 24vh) }
+  #about h1 { font-size: min(12vw, 21vh) }
+  :root:not(.type-ready) h1 { font-size: min(11vw, 20vh) }
+  :root:not(.type-ready) #about h1 { font-size: min(9.5vw, 16vh) }
+  #about:target { align-items: center }
+  .bio { font-size: 1rem; line-height: 1.65; width: 50% }
+  .frame { min-height: max(10.5rem, 24vw) }
+  figcaption { padding-block: .75rem 1rem }
 }
 @media (max-width: 19.5rem) {
   header { flex-wrap: wrap; column-gap: .8rem }
@@ -175,7 +185,7 @@ figcaption {
   figcaption { padding-block: 1.8vh 2.7vh }
 }
 
-/* Keep the horizon and the train visible in wide, shallow windows. */
+/* Retain both figures in wide, shallow windows. */
 @media (min-aspect-ratio: 19/10) and (min-width: 35rem) {
   .page { min-height: 100svh }
   main {
@@ -188,11 +198,11 @@ figcaption {
   #about:target ~ #home { display: none }
   h1, .type-ready h1 { font-size: min(12vw, 16rem) }
   #about h1 { font-size: min(8.4vw, 12rem) }
-  :root:not(.type-ready) h1 { font-size: min(8.4vw, 12rem) }
+  :root:not(.type-ready) h1, :root:not(.type-ready) #about h1 { font-size: min(8.4vw, 12rem) }
   .hello { font-size: clamp(1rem, 1.45vw, 1.75rem) }
   .bio { width: 100%; font-size: clamp(1rem, 1.1vw, 1.3rem); line-height: 1.75 }
   .frame { min-height: 12rem }
-  .frame img { object-position: 24% center }
+  .frame img { object-position: center 76% }
   figcaption { padding-block: 1rem }
 }
 @media (max-height: 31rem) and (min-aspect-ratio: 19/10) {
@@ -202,7 +212,6 @@ figcaption {
   section, #about:target { padding-bottom: 1rem; gap: .8rem }
   #about h1 { font-size: 3rem }
   figcaption { font-size: .8rem; padding-block: .5rem .85rem; column-gap: .8rem; flex-wrap: wrap }
-  .place { gap: .55rem }
   .frame { min-height: min(11rem, 40vh) }
 }
 

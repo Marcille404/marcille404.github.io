@@ -8,5 +8,13 @@
 
 ## 素材
 
-- [Enoden - Enoshima Electric Railway](https://commons.wikimedia.org/wiki/File:Shichirigahama_Enoshima_Electric_Railway.jpg)，[Guwashi999](https://www.flickr.com/photos/16877319@N07/2479506797) 于 2008 年 5 月 6 日在镰仓七里滨拍摄，按 [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/) 使用。原照转成两种尺寸的 WebP，页面按窗口比例裁切显示。
-- [Instrument Serif Italic](https://github.com/Instrument/instrument-serif)，© 2022 The Instrument Serif Project Authors，按 [SIL Open Font License 1.1](assets/OFL.txt) 使用。
+两幅画面选自个人收藏的动画截图。页面只使用去除播放黑边、缩放并转换为 WebP 的静态版本，画面按窗口比例裁切显示。时间取自截图记录，放映版本不同可能存在偏差。
+
+| 页面 | 作品 | 截图位置 |
+| --- | --- | --- |
+| 首页 | [《百米。》](https://hyakuemu-anime.com/) | 00:43:02 |
+| 关于我 | [《星际牛仔》第 21 话](https://www.cowboy-bebop.net/story/05.html) | 00:13:41 |
+
+原作画面权利归各自权利人所有，未对截图授予再利用许可。
+
+[Instrument Serif Italic](https://github.com/Instrument/instrument-serif)，© 2022 The Instrument Serif Project Authors，按 [SIL Open Font License 1.1](assets/OFL.txt) 使用。
