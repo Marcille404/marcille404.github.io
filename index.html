@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#faf9f5">
+  <title>Marcille · 个人主页</title>
+  <meta name="description" content="你好，我是 Marcille。欢迎来到我的个人主页。">
+  <link rel="canonical" href="https://marcille404.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Marcille · 个人主页">
+  <meta property="og:description" content="你好，我是 Marcille。欢迎来到我的个人主页。">
+  <meta property="og:url" content="https://marcille404.github.io/">
+  <link rel="preload" as="font" type="font/ttf" href="assets/InstrumentSerif-Italic.ttf" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('marcille.theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+      if (localStorage.getItem('marcille.lang') === 'en') document.documentElement.lang = 'en';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="main.js"></script>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <nav aria-label="主导航">
+        <a href="#home"><span class="zh">首页</span><span class="en">Home</span></a>
+        <a href="#about"><span class="zh">关于我</span><span class="en">About</span></a>
+      </nav>
+      <div class="settings" hidden>
+        <div class="languages" role="group" aria-label="语言">
+          <button lang="zh-CN" id="zh" type="button" aria-label="中文" aria-pressed="true">中</button>
+          <span class="slash" aria-hidden="true">/</span>
+          <button lang="en" id="en" type="button" aria-label="English" aria-pressed="false">EN</button>
+        </div>
+        <span class="divider"></span>
+        <button id="theme" type="button" aria-label="切换到深色模式"><span aria-hidden="true">◐</span></button>
+      </div>
+    </header>
+    <main>
+      <section id="about" tabindex="-1" aria-labelledby="about-heading">
+        <h1 id="about-heading" lang="en">Marcille<span class="stop" aria-hidden="true">.</span></h1>
+        <div class="bio zh">
+          <p>我是 Marcille。碰到有意思的问题，我喜欢先自己琢磨。拿不准，就动手试试。</p>
+          <p>听到不同的答案，我最想知道的是，我们从哪一步开始想得不一样？</p>
+        </div>
+        <div class="bio en">
+          <p>I’m Marcille. I like to puzzle things out for myself. When I’m unsure, I put my ideas to the test.</p>
+          <p>If we arrive at different answers, I want to know where we first started thinking differently.</p>
+        </div>
+      </section>
+      <section id="home" tabindex="-1" aria-labelledby="name">
+        <h1 id="name" lang="en">Marcille<span class="stop" aria-hidden="true">.</span></h1>
+        <p class="hello zh">你好，很高兴见到你。</p>
+        <p class="hello en">Hello, nice to meet you.</p>
+      </section>
+      <figure>
+        <div class="frame">
+          <img id="coast" src="assets/shichirigahama.webp"
+            srcset="assets/shichirigahama-small.webp 1120w, assets/shichirigahama.webp 2340w"
+            sizes="(min-aspect-ratio: 19/10) 52vw, (max-width: 760px) 88vw, (min-width: 2190px) 1952px, 90vw" width="2340" height="1560"
+            alt="一列绿白相间的江之电列车经过七里滨的道口，远处是海。" fetchpriority="high">
+        </div>
+        <figcaption>
+          <span class="place">
+            <span class="zh">镰仓，七里滨</span>
+            <span class="en">Shichirigahama, Kamakura</span>
+            <time datetime="2008-05-06">2008.05.06</time>
+          </span>
+          <span class="credit">
+            <a href="https://commons.wikimedia.org/wiki/File:Shichirigahama_Enoshima_Electric_Railway.jpg"
+               title="Enoden - Enoshima Electric Railway · WebP · Responsive crop">
+              <span class="zh">摄影&nbsp;</span><span class="en">Photo&nbsp;</span>Guwashi999</a>
+            <span aria-hidden="true">·</span>
+            <a href="https://creativecommons.org/licenses/by/2.0/" rel="license">CC BY 2.0</a>
+          </span>
+        </figcaption>
+      </figure>
+    </main>
+  </div>
+</body>
+</html>

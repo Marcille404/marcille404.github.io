@@ -1,0 +1,212 @@
+@font-face {
+  font-family: Instrument;
+  src: url('assets/InstrumentSerif-Italic.ttf') format('truetype');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --paper: #faf9f5;
+  --ink: #112c24;
+  --muted: #53615a;
+  --accent: #ca482e;
+  --line: #cbd1c9;
+  --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
+  --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  --gutter: clamp(1.25rem, 5.4vw, 7.75rem);
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --paper: #11231f;
+  --ink: #f5f4ea;
+  --muted: #c2d1cb;
+  --accent: #ff856a;
+  --line: #455851;
+}
+* { box-sizing: border-box }
+body, p, h1, figure { margin: 0 }
+body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased }
+a, button { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
+a { text-decoration: none }
+button { font: inherit; background: transparent; border: 0; padding: 0; cursor: pointer }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
+section:focus { outline: none }
+::selection { color: var(--paper); background: var(--ink) }
+.settings[hidden], :root:not(:lang(en)) .en, :root:lang(en) .zh { display: none }
+
+.page {
+  display: flex;
+  flex-direction: column;
+  width: min(calc(100% - 2 * var(--gutter)), 122rem);
+  min-height: 100vh;
+  min-height: 100svh;
+  margin-inline: auto;
+}
+header, nav, nav a, .settings, #theme, figcaption, .place, .credit {
+  display: flex;
+  align-items: center;
+}
+header {
+  justify-content: space-between;
+  padding-block: max(1.35rem, env(safe-area-inset-top), 3vh) clamp(1rem, 2.6vh, 2rem);
+  border-bottom: 1px solid var(--line);
+}
+nav { gap: clamp(1.8rem, 3.2vw, 4.2rem) }
+nav a { position: relative; padding-left: 1.1rem; font-size: 1rem; letter-spacing: .05em; min-height: 2.75rem; color: var(--muted) }
+nav a::before { content: ""; position:absolute; left:0; width:.48rem; height:.48rem; background: var(--accent); border-radius: 50%; display: none }
+nav [aria-current], .page:not(:has(#about:target)) a[href="#home"], .page:has(#about:target) a[href="#about"] { color: var(--ink); font-weight: 500 }
+nav [aria-current]::before, .page:not(:has(#about:target)) a[href="#home"]::before, .page:has(#about:target) a[href="#about"]::before { display: block }
+.settings { gap: .65rem; margin-right: -.65rem }
+.settings button { min-width: 2.75rem; min-height: 2.75rem; justify-content: center }
+.languages { display: flex; align-items: center; gap: .07rem }
+.languages button { font-size: .9rem; font-weight: 400; color: var(--muted); min-width: 2.3rem }
+.languages button[aria-pressed="true"] { font-weight: 650; color: var(--ink) }
+.slash { color: var(--muted); opacity: .55; font-weight: 400 }
+.divider { height: 1.1rem; border-right: 1px solid var(--line) }
+#theme span { font: 1.65rem/1 "Segoe UI Symbol", system-ui, sans-serif }
+[data-theme="dark"] #theme span { transform: rotate(180deg) }
+main { flex: 1; display: flex; flex-direction: column }
+section {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  padding-block: clamp(1.8rem, 4.15vh, 4rem) clamp(1.8rem, 4.8vh, 4.5rem);
+  scroll-margin-top: 8rem;
+}
+#about, #about:target ~ #home { display: none }
+#about:target { display: flex; align-items: center }
+h1 {
+  font: italic 400 min(16.4vw, 23.2vh, 22rem)/.97 Instrument, Georgia, 'Times New Roman', serif;
+  letter-spacing: -.023em;
+  margin-left: .044em;
+  min-width: 0;
+  white-space: nowrap;
+}
+.stop { color: var(--accent) }
+.hello { font: 500 clamp(1.1rem, 1.6vw, 1.85rem)/1.6 var(--serif); letter-spacing: .08em }
+.hello.en { font-style: italic; letter-spacing: 0; font-size: clamp(1.25rem, 2vw, 2rem) }
+#about h1 { font-size: min(14vw, 19vh, 19rem) }
+.bio { font-size: clamp(1.0625rem, 1.23vw, 1.37rem); line-height: 1.95; width: min(42vw, 27em); letter-spacing: .035em; text-wrap: pretty }
+.bio.en { letter-spacing: .01em; line-height: 1.65 }
+.bio p + p { margin-top: .85em }
+figure { display: flex; flex-direction: column; flex: 1 }
+.frame {
+  flex: 1;
+  position: relative;
+  background: #a6c5d0;
+  min-height: clamp(17rem, 27.5vw, 37.5rem);
+}
+.frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 36% 48% }
+figcaption {
+  justify-content: space-between;
+  padding-block: clamp(1rem, 2.3vh, 1.8rem) max(1.65rem, 3.6vh, env(safe-area-inset-bottom));
+  font-size: .85rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.place { gap: 1.05rem; letter-spacing: .07em }
+.place time { font-variant-numeric: tabular-nums; font-size: .825rem; letter-spacing: .08em }
+.credit { gap: .6rem; letter-spacing: .018em }
+.credit a { display: inline-flex; align-items: center; min-height: 1.6rem; text-underline-offset: .24em }
+@media (hover: hover) {
+  nav a:hover, .settings button:hover { color: var(--accent) }
+  .credit a:hover { text-decoration: underline }
+}
+
+@media (max-width: 47rem), (max-aspect-ratio: 5/6) {
+  :root { --gutter: clamp(1.25rem, 6.1vw, 3.25rem) }
+  header { padding-block: max(1.1rem, env(safe-area-inset-top)) 1rem }
+  nav { gap: clamp(1.05rem, 5vw, 2.2rem) }
+  nav a { font-size: .965rem }
+  .settings { gap: .6rem }
+  section, #about:target { flex-direction: column; align-items: flex-start; gap: clamp(1.25rem, 2.8vh, 1.65rem) }
+  section { padding-block: clamp(1.875rem, 5vh, 3rem) clamp(1.75rem, 4.5vh, 3rem) }
+  h1 { font-size: min(20vw, 18vh, 13rem) }
+  .type-ready h1 { font-size: min(27vw, 18vh, 13rem) }
+  #about h1 { font-size: min(20vw, 12vh, 9rem) }
+  .bio { width: min(100%, 31em); font-size: 1rem; line-height: 1.82 }
+  .bio p + p { margin-top: .6em }
+  .hello { font-size: clamp(1rem, 3vw, 1.4rem) }
+  .frame { min-height: min(15rem, 34svh) }
+  .frame img { object-position: 29% 47% }
+  figcaption { font-size: .8rem; flex-wrap: wrap; gap: .55rem 1.3rem; padding-block: 1rem max(1.4rem, env(safe-area-inset-bottom)) }
+  .place { gap: .75rem }
+  .place time { font-size: .8rem }
+}
+@media (max-width: 34rem) {
+  .place { justify-content: space-between; width: 100% }
+  figcaption { flex-direction: column; align-items: flex-start }
+  .credit { font-size: .8rem }
+  section { gap: 1.25rem; padding-block: 2.25rem 1.9rem }
+}
+@media (max-width: 22rem) {
+  .languages button { min-width: 2rem }
+  .settings { gap: .33rem }
+  nav { gap: .9rem }
+  nav a { padding-left: .85rem }
+  .place { font-size: .77rem; letter-spacing: .02em }
+}
+@media (max-height: 35rem) and (min-aspect-ratio: 3/2) {
+  header { padding-block: .45rem }
+  section, #about:target { flex-direction: row; align-items: baseline; padding-block: 1rem 1.35rem }
+  h1, #about h1 { font-size: min(14vw, 24vh) }
+  #about:target { align-items: center }
+  .bio { font-size: 1rem; line-height: 1.65; width: 50% }
+  .frame { min-height: max(10.5rem, 24vw) }
+  figcaption { padding-block: .75rem 1rem }
+}
+@media (max-width: 31rem) and (max-height: 41rem) {
+  header { padding-block: .7rem }
+  section, #about:target { padding-block: 1.25rem; gap: 1.15rem }
+  #about h1 { font-size: 17vw }
+  #about:target ~ figure .frame { min-height: 24svh }
+  .bio { line-height: 1.74 }
+  figcaption { padding-block: .8rem; gap: .1rem }
+}
+@media (max-width: 19.5rem) {
+  header { flex-wrap: wrap; column-gap: .8rem }
+}
+@media (min-width: 47.01rem) and (max-height: 49.9rem) {
+  header { padding-block: 1.8vh }
+  section { padding-block: 3.6vh 4vh }
+  figcaption { padding-block: 1.8vh 2.7vh }
+}
+
+/* Keep the horizon and the train visible in wide, shallow windows. */
+@media (min-aspect-ratio: 19/10) and (min-width: 35rem) {
+  .page { min-height: 100svh }
+  main {
+    display: grid;
+    grid-template-columns: 44% minmax(0, 1fr);
+    gap: 0;
+    padding-top: 3.7vh;
+  }
+  section, #about:target { display: flex; flex-direction: column; align-self: center; align-items: flex-start; gap: 4vh; padding: 0 2.5vw 6vh 0 }
+  #about:target ~ #home { display: none }
+  h1, .type-ready h1 { font-size: min(12vw, 16rem) }
+  #about h1 { font-size: min(8.4vw, 12rem) }
+  :root:not(.type-ready) h1 { font-size: min(8.4vw, 12rem) }
+  .hello { font-size: clamp(1rem, 1.45vw, 1.75rem) }
+  .bio { width: 100%; font-size: clamp(1rem, 1.1vw, 1.3rem); line-height: 1.75 }
+  .frame { min-height: 12rem }
+  .frame img { object-position: 24% center }
+  figcaption { padding-block: 1rem }
+}
+@media (max-height: 31rem) and (min-aspect-ratio: 19/10) {
+  header { padding-block: .35rem }
+  main { padding-top: .9rem }
+  .bio { font-size: 1rem; line-height: 1.55 }
+  section, #about:target { padding-bottom: 1rem; gap: .8rem }
+  #about h1 { font-size: 3rem }
+  figcaption { font-size: .8rem; padding-block: .5rem .85rem; column-gap: .8rem; flex-wrap: wrap }
+  .place { gap: .55rem }
+  .frame { min-height: min(11rem, 40vh) }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body { transition: background-color .2s, color .2s }
+  #theme span { transition: transform .25s }
+}
