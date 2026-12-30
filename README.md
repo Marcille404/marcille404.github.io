@@ -4,7 +4,7 @@
 
 | 作品 | 张数 | 文件 |
 | --- | ---: | --- |
-| [学生会也有洞！](https://www.aniplex.co.jp/lineup/nama-anaru/) | 24 | `assets/council/01.webp` 至 `24.webp` |
+| [学生会也有洞！](https://www.aniplex.co.jp/lineup/nama-anaru/) | 24 | `assets/council/` 中编号 01 至 24 的图片 |
 | [星际牛仔](https://www.cowboy-bebop.net/) | 12 | `teacup`、`sofa`、`plate`、`sky`、`room`、`lens`、`static`、`sign`、`birds`、`umbrella`、`afterglow`、`dusk` |
 | [钢之炼金术师 FA](https://www.hagaren.jp/fa/) | 3 | `hills`、`embrace`、`hand` |
 | [百米。](https://hyakuemu-anime.com/) | 1 | `bench` |
