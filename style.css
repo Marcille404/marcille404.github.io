@@ -5,17 +5,19 @@
   font-style: italic;
   font-display: swap;
 }
-
 :root {
   color-scheme: light;
   --paper: #faf9f5;
   --ink: #112c24;
-  --muted: #53615a;
-  --accent: #ca482e;
+  --muted: #57665f;
+  --accent: #c4442c;
   --line: #cbd1c9;
   --sans: "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", system-ui, sans-serif;
   --serif: Georgia, "Songti SC", "Noto Serif SC", "Source Han Serif SC", SimSun, serif;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
   --gutter: clamp(1.25rem, 5.4vw, 7.75rem);
+  --space: clamp(1.8rem, 4.25vw, 4.75rem);
+  --gap: clamp(.75rem, 1.5vw, 1.9rem);
 }
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -26,196 +28,279 @@
   --line: #455851;
 }
 * { box-sizing: border-box }
-body, p, h1, figure { margin: 0 }
+body, p, h1, h2, figure { margin: 0 }
 body { background: var(--paper); color: var(--ink); font-family: var(--sans); -webkit-font-smoothing: antialiased }
 a, button { color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent }
 a { text-decoration: none }
 button { font: inherit; background: transparent; border: 0; padding: 0; cursor: pointer }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px }
-section:focus { outline: none }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+[tabindex="-1"]:focus { outline: none }
 ::selection { color: var(--paper); background: var(--ink) }
-.settings[hidden], :root:not(:lang(en)) .en, :root:lang(en) .zh { display: none }
+[hidden], :root:not(:lang(en)) .en, :root:lang(en) .zh { display: none !important }
 
-.page {
-  display: flex;
-  flex-direction: column;
-  width: min(calc(100% - 2 * var(--gutter)), 122rem);
-  min-height: 100vh;
-  min-height: 100svh;
-  margin-inline: auto;
-}
-header, nav, nav a, .settings, #theme, figcaption {
+.page { width: min(calc(100% - 2 * var(--gutter)), 96rem); min-height: 100svh; margin: auto; display: flex; flex-direction: column }
+main { flex: 1 }
+header, nav, nav a, .settings, #theme, figcaption, footer, .gallery-head, .filters {
   display: flex;
   align-items: center;
 }
 header {
   justify-content: space-between;
-  padding-block: max(1.35rem, env(safe-area-inset-top), 3vh) clamp(1rem, 2.6vh, 2rem);
+  padding-block: max(1.1rem, env(safe-area-inset-top)) .9rem;
   border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  background: var(--paper);
+  z-index: 2;
 }
-nav { gap: clamp(1.8rem, 3.2vw, 4.2rem) }
-nav a { position: relative; padding-left: 1.1rem; font-size: 1rem; letter-spacing: .05em; min-height: 2.75rem; color: var(--muted) }
-nav a::before { content: ""; position:absolute; left:0; width:.48rem; height:.48rem; background: var(--accent); border-radius: 50%; display: none }
-nav [aria-current], .page:not(:has(#about:target)) a[href="#home"], .page:has(#about:target) a[href="#about"] { color: var(--ink); font-weight: 500 }
-nav [aria-current]::before, .page:not(:has(#about:target)) a[href="#home"]::before, .page:has(#about:target) a[href="#about"]::before { display: block }
+nav { gap: clamp(1.35rem, 3vw, 3.5rem) }
+nav a { position: relative; padding-left: 1.05rem; letter-spacing: .05em; min-height: 2.75rem; color: var(--muted) }
+nav a::before { content: ""; position:absolute; left:0; width:.46rem; height:.46rem; background: var(--accent); border-radius: 50%; display: none }
+nav [aria-current] { color: var(--ink); font-weight: 500 }
+nav [aria-current]::before { display: block }
+.page:not(:has(.view:target)) nav [href="#home"]::before, .page:has(#gallery:target) nav [href="#gallery"]::before, .page:has(#about:target) nav [href="#about"]::before { display: block }
 .settings { gap: .65rem; margin-right: -.65rem }
 .settings button { min-width: 2.75rem; min-height: 2.75rem; justify-content: center }
 .languages { display: flex; align-items: center; gap: .07rem }
-.languages button { font-size: .9rem; font-weight: 400; color: var(--muted); min-width: 2.3rem }
+.languages button { font-size: .9rem; color: var(--muted); min-width: 2.3rem }
 .languages button[aria-pressed="true"] { font-weight: 650; color: var(--ink) }
-.slash { color: var(--muted); opacity: .55; font-weight: 400 }
+.slash { color: var(--muted); opacity: .6 }
 .divider { height: 1.1rem; border-right: 1px solid var(--line) }
 #theme span { font: 1.65rem/1 "Segoe UI Symbol", system-ui, sans-serif }
 [data-theme="dark"] #theme span { transform: rotate(180deg) }
-main { flex: 1; display: flex; flex-direction: column }
-section {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1rem;
-  padding-block: clamp(1.8rem, 4.15vh, 4rem) clamp(1.8rem, 4.8vh, 4.5rem);
-  scroll-margin-top: 8rem;
-}
-#about, #about:target ~ #home { display: none }
-#about:target { display: flex; align-items: center }
-h1 {
-  font: italic 400 min(16.4vw, 23.2vh, 22rem)/.97 Instrument, Georgia, 'Times New Roman', serif;
+.view, #home { scroll-margin-top: 10rem }
+.view:not(:target), #about:target ~ #home { display: none }
+.mast { display: flex; justify-content: space-between; align-items: center; padding-block: clamp(1.8rem, 3.5vw, 3.5rem); gap: 1.1rem }
+.signature, .byline {
+  font: italic 400 min(11.6vw, 12rem)/.96 Instrument, Georgia, "Times New Roman", serif;
   letter-spacing: -.023em;
   margin-left: .044em;
-  flex: none;
   white-space: nowrap;
 }
-.stop { color: var(--accent) }
-.hello { font: 500 clamp(1.1rem, 1.6vw, 1.85rem)/1.6 var(--serif); letter-spacing: .08em }
-.hello.en { font-style: italic; letter-spacing: 0; font-size: clamp(1.25rem, 2vw, 2rem) }
-#about h1 { font-size: min(14vw, 19vh, 19rem) }
-.bio { font-size: clamp(1.0625rem, 1.23vw, 1.37rem); line-height: 1.95; width: min(42vw, 27em); letter-spacing: .035em; text-wrap: pretty }
-.bio.en { letter-spacing: .01em; line-height: 1.65 }
-.bio p { text-wrap: balance }
-.bio p + p { margin-top: .85em }
-figure { display: flex; flex-direction: column; flex: 1 }
-.about-still, #about:target ~ .home-still { display: none }
-#about:target ~ .about-still { display: flex }
-#about:target ~ .about-still .frame { background: #302135 }
-#about:target ~ .about-still img { object-position: 50% 49% }
-.frame {
-  flex: 1;
-  position: relative;
-  background: #56887e;
-  min-height: clamp(17rem, 27.5vw, 37.5rem);
-}
-.frame img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 86% }
-figcaption {
-  justify-content: space-between;
-  padding-block: clamp(1rem, 2.3vh, 1.8rem) max(1.65rem, 3.6vh, env(safe-area-inset-bottom));
-  font-size: .85rem;
-  line-height: 1.6;
-  color: var(--muted);
-}
-figcaption a { display: inline-flex; align-items: center; min-height: 2rem; letter-spacing: .04em; text-underline-offset: .28em }
-:root:lang(zh) figcaption a { margin-left: -.46em }
-figcaption time { font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: .875rem; letter-spacing: .055em }
-figcaption cite { font-style: normal }
-@media (hover: hover) {
-  nav a:hover, .settings button:hover { color: var(--accent) }
-  figcaption a:hover { text-decoration: underline }
-}
+.type-ready .signature { font-size: min(14vw, 15.3rem) }
+.signature span, .byline span, h2 i, sup { color: var(--accent) }
+.intro { text-align: right; align-self: flex-end; padding-bottom: .45rem }
+.intro p { font: 500 clamp(1.3rem, 1.85vw, 2rem)/1.5 var(--serif); letter-spacing: .055em }
+:root:lang(en) .intro p { font-style: italic; letter-spacing: 0; margin-right: 0 }
+.index-links { display: flex; align-items: center; justify-content: flex-end; gap: 1.35rem; margin-top: .55rem; font-size: .9rem; color: var(--muted) }
+.index-links a, .text-link { display: inline-flex; align-items: center; min-height: 2.55rem; gap: .48rem }
+.index-links span[aria-hidden], .text-link span[aria-hidden] { font-size: 1.1rem; font-family: var(--sans); color: var(--accent) }
 
-/* The system serif is wider than Instrument Serif. */
-@media (min-width: 47rem) and (min-aspect-ratio: 5/6) {
-  :root:not(.type-ready) h1 { font-size: min(12.5vw, 18vh, 17rem) }
-  :root:not(.type-ready) #about h1 { font-size: min(10.5vw, 16vh, 14rem) }
+/* The same sixteen figures are used for both reading and browsing. */
+figure { min-width: 0 }
+.still { display: block; background: #5b6f67; position: relative }
+.still img { display: block; width: 100%; height: auto; object-fit: cover }
+.has-viewer .still { cursor: zoom-in }
+figcaption { justify-content: space-between; flex-wrap: wrap; gap: .15rem .6rem; padding-top: .8rem; font-size: .82rem; line-height: 1.6; color: var(--muted) }
+.source { display: inline-flex; align-items: center; min-height: 1.65rem; letter-spacing: .035em; text-underline-offset: .28em }
+:root:lang(zh) .source { margin-left: -.46em }
+time, #position { font-family: var(--mono); font-size: .84rem; letter-spacing: .055em; margin-left: auto }
+.story {
+  display: grid;
+  align-items: center;
+  gap: var(--space);
+  scroll-margin-top: 6rem;
 }
-@media (max-width: 47rem), (max-aspect-ratio: 5/6) {
-  :root { --gutter: clamp(1.25rem, 6.1vw, 3.25rem) }
-  header { padding-block: max(1.1rem, env(safe-area-inset-top)) 1rem }
-  nav { gap: clamp(1.05rem, 5vw, 2.2rem) }
-  nav a { font-size: .965rem }
-  .settings { gap: .6rem }
-  section, #about:target { flex-direction: column; align-items: flex-start; gap: clamp(1.25rem, 2.8vh, 1.65rem) }
-  section { padding-block: clamp(1.875rem, 5vh, 3rem) clamp(1.75rem, 4.5vh, 3rem) }
-  h1 { font-size: min(20vw, 18vh, 13rem) }
-  .type-ready h1 { font-size: min(27vw, 18vh, 13rem) }
-  #about h1 { font-size: min(20vw, 12vh, 9rem) }
-  .bio { width: min(100%, 31em); font-size: 1rem; line-height: 1.82 }
-  .bio p + p { margin-top: .6em }
-  .hello { font-size: clamp(1rem, 3vw, 1.4rem) }
-  .frame { min-height: min(15rem, 34svh) }
-  .frame img { object-position: 50% 83% }
-  figcaption { font-size: .8rem; flex-wrap: wrap; gap: .55rem 1.3rem; padding-block: 1rem max(1.4rem, env(safe-area-inset-bottom)) }
-  figcaption time { font-size: .8125rem }
+.story + .story { margin-top: var(--space); padding-top: var(--space); border-top: 1px solid var(--line) }
+.story .copy, .sequence { min-width: 0 }
+h2 { font: 500 clamp(1.65rem, 2.38vw, 2.75rem)/1.32 var(--serif); letter-spacing: .04em; text-wrap: balance }
+:root:lang(en) h2 { letter-spacing: -.022em }
+h2 a { display: flex; align-items: baseline; gap: .55em; width: fit-content }
+h2 i { font: italic 400 1.02em/1 Instrument, Georgia, serif; letter-spacing: -.015em }
+.copy p, .bio p { font-size: clamp(1rem, 1.17vw, 1.2rem); line-height: 1.93; letter-spacing: .03em; text-wrap: pretty }
+.copy .en, .bio .en { letter-spacing: .004em; line-height: 1.68 }
+.copy p { margin-top: .66em }
+.copy h2 + p, .copy .zh + .en { margin-top: 1em }
+.sequence { display: grid; gap: var(--gap); align-items: start }
+#gallery:not(:target) ~ #home .continuation .source { display: none }
+#gallery:not(:target) ~ #home .continuation time { min-height: 1.65rem; display: flex; align-items: center }
+#beside { grid-template-columns: 1.95fr 1fr; grid-template-rows: 1fr auto; row-gap: clamp(1.1rem, 1.85vw, 2rem) }
+#beside > figure:first-child { grid-row: 1 / 3; display: flex; flex-direction: column; align-self: stretch }
+#beside > figure:first-child .still { flex: 1; min-height: min(30vw, 32rem) }
+#beside > figure:first-child img { position: absolute; inset: 0; height: 100%; object-position: center 70% }
+#beside .copy { align-self: center }
+#beside .copy p { margin-top: .55em; text-wrap: balance }
+#cup, #hand, #evening { gap: calc(var(--space) * .68) }
+:is(#cup,#hand,#evening) .copy { display: grid; grid-template-columns: 1fr 1.7fr; column-gap: var(--space); align-items: baseline }
+:is(#cup,#hand,#evening) h2 { grid-row: 1 / span 4 }
+:is(#cup,#hand,#evening) .copy p { grid-column: 2; margin-top: 0; max-width: 43em }
+:is(#cup,#hand,#evening) .copy p + p { margin-top: .33em }
+#cup .sequence { grid-template-columns: repeat(3, 1fr) }
+#tape { grid-template-columns: 1.8fr 1fr }
+#tape .sequence { grid-column: 1; grid-row: 1 }
+#tape .sequence, #hand .sequence { grid-template-columns: 1fr 1fr }
+#sign { grid-template-columns: .95fr 1.25fr }
+#sign .copy { padding-left: 5% }
+#sign figure { width: 94%; justify-self: end }
+#evening .sequence { grid-template-columns: repeat(4, 1fr) }
+
+/* Gallery */
+.gallery-head { justify-content: space-between; flex-wrap: wrap; gap: 1.25rem; padding-block: var(--space) }
+.gallery-head h1 { font: 500 clamp(2.15rem, 4.3vw, 4.6rem)/1.18 var(--serif) }
+sup { font: italic .52em/1 Instrument, Georgia, serif }
+.filters { flex-wrap: wrap; column-gap: clamp(1.25rem, 2.5vw, 3rem) }
+.filters button { min-height: 2.75rem; font-size: .95rem; color: var(--muted) }
+.filters [aria-pressed="true"] { color: var(--ink); text-decoration: underline var(--accent) 2px; text-underline-offset: .55rem }
+#gallery:target ~ #home { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: calc(var(--gap) * 1.6) var(--gap) }
+#gallery:target ~ #home :is(.mast,.copy) { display: none }
+#gallery:target ~ #home :is(.story,.sequence) { display: contents }
+#gallery:target ~ #home figure { width: 100%; grid-area: auto; display: block }
+#gallery:target ~ #home .still { aspect-ratio: 4 / 3; min-height: 0 }
+#gallery:target ~ #home .still img { position: absolute; inset: 0; height: 100%; object-position: center }
+#gallery:target ~ #home figcaption { padding-top: .55rem }
+#gallery:target ~ #home :is(time,figcaption) { font-size: .77rem }
+
+/* About and footer */
+#about .signature { font-size: min(11.4vw, 12rem) }
+.bio { max-width: 26em; width: 42vw }
+.bio p + p { margin-top: .75em }
+#about .still { height: clamp(22rem, 49vh, 42rem) }
+#about .still img { height: 100%; object-position: 50% 49% }
+#about .text-link { margin-top: 1rem }
+footer { justify-content: space-between; border-top: 1px solid var(--line); padding: 1.65rem 0 max(2.5rem, env(safe-area-inset-bottom)); margin-top: var(--space) }
+.byline { font-size: 2.45rem }
+.text-link { font-size: .94rem }
+
+/* Keyboard and touch image viewer */
+body:has(#viewer[open]) { overflow: hidden }
+#viewer {
+  width: 100%; max-width: none; height: 100%; height: 100dvh; max-height: none; border: none; margin: 0;
+  padding: max(.55rem,env(safe-area-inset-top)) var(--gap) max(.7rem,env(safe-area-inset-bottom));
+  background: #101614; color: #faf9f5;
 }
-@media (max-width: 34rem) {
-  figcaption { padding-block: .8rem max(1.1rem, env(safe-area-inset-bottom)) }
-  section { gap: 1.25rem; padding-block: 2.25rem 1.9rem }
+#viewer::backdrop { background: #101614 }
+.viewer-inner { display: grid; height: 100%; grid-template-rows: auto minmax(0,1fr) auto; gap: .6rem }
+.viewer-bar { display: flex; align-items: center; justify-content: space-between; gap: 1.25rem; padding: 0 .45rem }
+#position { margin: 0; font-size: .94rem }
+#viewer button { color: inherit; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50% }
+#viewer.solo .stage button { visibility: hidden }
+#viewer svg { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round }
+.stage { display: flex; align-items: center; gap: 1rem; min-height: 0; touch-action: pan-y pinch-zoom }
+#large { min-width: 0; flex: 1; width: 0; height: 100%; object-fit: contain; user-select: none }
+#credit { display: flex; flex-wrap: wrap; align-items: center; gap: .12rem 1rem; font-size: .94rem }
+#credit time { margin: 0; color: #cad4ce }
+#viewer .text-link { white-space: nowrap }
+#viewer .text-link span[aria-hidden] { color: #ff967f }
+@media (hover: hover) {
+  nav a:hover, .settings button:hover, .filters button:hover, .index-links a:hover, .page .text-link:hover, h2 a:hover { color: var(--accent) }
+  .source:hover, #viewer .text-link:hover { text-decoration: underline; text-underline-offset: .22rem }
+  #viewer button:hover { background-color: #303834 }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body, header { transition: background-color .18s, color .18s }
+  #theme span { transition: transform .22s }
+}
+@media (min-width: 51.26rem) {
+  #home .mast { padding-block: clamp(1.5rem, min(3.1vw, 4.3vh), 3rem) }
+  .type-ready #home .signature { font-size: min(13.4vw, max(8rem, 19.5vh), 15rem) }
+}
+@media (max-width: 70rem) {
+  #beside { grid-template-columns: 1.65fr 1fr; column-gap: 3.5vw }
+  #tape { grid-template-columns: 1.5fr 1fr }
+  #gallery:target ~ #home { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+  #evening .sequence { grid-template-columns: repeat(2, 1fr) }
+  :is(#cup,#hand,#evening) .copy { grid-template-columns: 1fr 1.45fr }
+  .copy p { line-height: 1.8 }
+}
+@media (max-width: 51.25rem) {
+  :root { --space: clamp(2rem, 6.6vw, 3.15rem); --gap: clamp(.7rem, 2vw, 1.2rem) }
+  header { padding-block: max(.8rem, env(safe-area-inset-top)) .7rem }
+  nav { gap: 2.3vw }
+  nav a { font-size: .95rem; padding-left: .85rem; letter-spacing: .02em }
+  .settings { gap: .3rem }
+  .intro p { font-size: 1.12rem }
+  .index-links { font-size: .82rem; gap: .9rem; margin-top: .15rem }
+  .intro { padding-bottom: 0; align-self: center }
+  #beside, #tape, #sign { grid-template-columns: 1fr; gap: 1.4rem }
+  #beside > figure:first-child { grid-row: auto }
+  #beside > figure:first-child .still { min-height: auto; aspect-ratio: 16/9 }
+  #beside .copy { padding-block: .45rem }
+  #beside > figure:last-child { width: 78%; justify-self: end }
+  :is(#cup,#hand,#evening) .copy { display: block }
+  :is(#cup,#hand,#evening) .copy p, #beside .copy p, .copy p { margin-top: .6em }
+  #tape .sequence { grid-column: auto; grid-row: auto }
+  #sign .copy { padding-left: 0 }
+  #sign figure { width: min(100%, 31rem); justify-self: center }
+  #gallery:target ~ #home { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #gallery:target ~ #home .source { min-height: 1.45rem }
+  #about .mast { flex-direction: column; align-items: flex-start }
+  #about .signature { font-size: 17vw }
+  .bio { width: 100%; max-width: 35em }
+  figcaption { font-size: .79rem; padding-top: .45rem }
+  time { font-size: .78rem }
+  .stage { display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: minmax(0,1fr) auto; gap: .2rem 1.4rem }
+  #large { grid-area: 1 / 1 / 2 / 3; width: 100% }
+  #prev { justify-self: end }
+  #next { justify-self: start }
+  .viewer-bar { gap: .7rem }
+  #credit, #viewer .text-link { font-size: .86rem }
+  .gallery-head { gap: .8rem; padding-bottom: 1.45rem }
+}
+@media (max-width: 38rem) {
+  .mast { flex-direction: column; align-items: start; gap: 1.2rem; padding-block: 2.1rem 1.55rem }
+  .signature { font-size: 20vw }
+  .type-ready .signature { font-size: 26.5vw }
+  .intro { display: flex; flex-wrap: wrap; justify-content: space-between; align-self: stretch; text-align: left; column-gap: 1rem; align-items: center }
+  .intro p { margin: 0; letter-spacing: .025em }
+  .index-links { gap: 1.2rem; font-size: .86rem; justify-content: flex-start }
+  .index-links a { min-height: 2.2rem }
+  #beside > figure:first-child .still { aspect-ratio: 1.46 }
+  #beside > figure:last-child { width: 100% }
+  #beside, #tape, #sign { gap: 1rem }
+  h2 { font-size: 1.57rem }
+  #cup .sequence { grid-template-columns: repeat(2,1fr) }
+  #cup figure:last-child { grid-column: 1 / -1 }
+  #hand .sequence { grid-template-columns: 1fr; row-gap: .15rem }
+  #gallery:not(:target) ~ #home #hand figure:first-child figcaption { display: none }
+  #gallery:not(:target) ~ #home #hand .continuation .source { display: inline-flex }
+  #gallery:target ~ #home #hand figcaption { display: flex }
+  #gallery:target ~ #home #hand .source { display: inline-flex }
+  #gallery:target ~ #home .source { text-wrap: balance }
+  #gallery:target ~ #home time { margin-left: 0 }
+  #about .still { height: clamp(17rem, 44svh, 29rem) }
+  .filters { column-gap: 1.05rem }
+  .filters button { font-size: .855rem }
+  footer { padding-top: 1.25rem }
+  .byline { font-size: 2.05rem }
+}
+@media (max-width: 26rem) {
+  nav a { font-size: .89rem; padding-left: .7rem }
+  .languages button { min-width: 1.94rem }
+  .settings { gap: .24rem }
+  .divider { display: none }
+  #theme { min-width: 2.35rem }
+  .settings { margin-right: -.45rem }
+  figcaption, time { font-size: .755rem }
+  .sequence time { margin-left: 0 }
+  .filters { column-gap: .82rem }
 }
 @media (max-width: 22rem) {
-  .languages button { min-width: 2rem }
-  .settings { gap: .33rem }
-  nav { gap: .9rem }
-  nav a { padding-left: .85rem }
-  figcaption { letter-spacing: .01em; column-gap: .5rem }
+  :root { --gutter: .9rem }
+  .settings { gap: 0 }
+  nav a { font-size: .83rem; padding-left: .6rem }
+  nav a::before { width: .33rem; height: .33rem }
+  nav { gap: .45rem }
+  .languages button { min-width: 1.75rem }
+  #theme { min-width: 2.1rem }
+  .filters button { font-size: .815rem }
+  .filters { column-gap: .65rem }
 }
-@media (max-width: 31rem) and (max-height: 41rem) {
-  header { padding-block: .7rem }
-  section, #about:target { padding-block: 1.25rem; gap: 1.15rem }
-  #about h1 { font-size: 17vw }
-  #about:target ~ figure .frame { min-height: 24svh }
-  .bio { line-height: 1.74 }
-  figcaption { padding-block: .8rem; gap: .1rem }
+@media (max-width: 19rem), (max-height: 29rem) {
+  header { flex-wrap: wrap; position: static }
+  .story { scroll-margin-top: .8rem }
 }
-@media (max-height: 35rem) and (min-aspect-ratio: 3/2) {
-  header { padding-block: .45rem }
-  section, #about:target { flex-direction: row; align-items: baseline; padding-block: 1rem 1.35rem }
-  h1, .type-ready h1 { font-size: min(14vw, 24vh) }
-  #about h1 { font-size: min(12vw, 21vh) }
-  :root:not(.type-ready) h1 { font-size: min(11vw, 20vh) }
-  :root:not(.type-ready) #about h1 { font-size: min(9.5vw, 16vh) }
-  #about:target { align-items: center }
-  .bio { font-size: 1rem; line-height: 1.65; width: 50% }
-  .frame { min-height: max(10.5rem, 24vw) }
-  figcaption { padding-block: .75rem 1rem }
+@media (min-width: 34rem) and (max-width: 51.25rem) and (max-height: 29rem) {
+  #beside { grid-template-columns: 1fr 1fr; grid-template-rows: auto auto; gap: var(--gap) }
+  #beside .copy { grid-area: 1 / 1 / 2 / 3; padding: 0 }
+  #beside h2 { margin-bottom: .5rem }
+  #beside .copy p { display: inline }
+  #beside > figure:last-child { width: 100% }
+  #beside > figure:first-child .still { aspect-ratio: 16 / 9 }
 }
-@media (max-width: 19.5rem) {
-  header { flex-wrap: wrap; column-gap: .8rem }
-}
-@media (min-width: 47.01rem) and (max-height: 49.9rem) {
-  header { padding-block: 1.8vh }
-  section { padding-block: 3.6vh 4vh }
-  figcaption { padding-block: 1.8vh 2.7vh }
-}
-
-/* Retain both figures in wide, shallow windows. */
-@media (min-aspect-ratio: 19/10) and (min-width: 35rem) {
-  .page { min-height: 100svh }
-  main {
-    display: grid;
-    grid-template-columns: 44% minmax(0, 1fr);
-    gap: 0;
-    padding-top: 3.7vh;
-  }
-  section, #about:target { display: flex; flex-direction: column; align-self: center; align-items: flex-start; gap: 4vh; padding: 0 2.5vw 6vh 0 }
-  #about:target ~ #home { display: none }
-  h1, .type-ready h1 { font-size: min(12vw, 16rem) }
-  #about h1 { font-size: min(8.4vw, 12rem) }
-  :root:not(.type-ready) h1, :root:not(.type-ready) #about h1 { font-size: min(8.4vw, 12rem) }
-  .hello { font-size: clamp(1rem, 1.45vw, 1.75rem) }
-  .bio { width: 100%; font-size: clamp(1rem, 1.1vw, 1.3rem); line-height: 1.75 }
-  .frame { min-height: 12rem }
-  .frame img { object-position: center 76% }
-  figcaption { padding-block: 1rem }
-}
-@media (max-height: 31rem) and (min-aspect-ratio: 19/10) {
-  header { padding-block: .35rem }
-  main { padding-top: .9rem }
-  .bio { font-size: 1rem; line-height: 1.55 }
-  section, #about:target { padding-bottom: 1rem; gap: .8rem }
-  #about h1 { font-size: 3rem }
-  figcaption { font-size: .8rem; padding-block: .5rem .85rem; column-gap: .8rem; flex-wrap: wrap }
-  .frame { min-height: min(11rem, 40vh) }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  body { transition: background-color .2s, color .2s }
-  #theme span { transition: transform .25s }
+@media (max-height: 29rem) {
+  #viewer { padding-block: .15rem }
+  .viewer-inner { gap: .1rem }
+  #viewer button { height: 2.5rem; width: 2.5rem }
+  .stage { display: flex }
+  #large { width: 0 }
 }
